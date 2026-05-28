@@ -1,0 +1,79 @@
+@model IEnumerable<MVC_Aplicacion.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+            <h2>Lista de Productos</h2>
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <a asp-action="Create" class="btn btn-success">
+                    Nuevo Producto
+                </a>
+            </p>
+
+            <table class="table table-bordered table-hover table-striped">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.Nombre</td>
+
+                            <td>@item.Precio</td>
+
+                            <td>@item.Stock</td>
+
+                            <td>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.IdProducto"
+                                   class="btn btn-warning btn-sm">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.IdProducto"
+                                   class="btn btn-info btn-sm">
+                                    Detalles
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.IdProducto"
+                                   class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
